@@ -12,8 +12,8 @@ plugins {
 
 subprojects {
     if (name.startsWith("inspecto-")) {
-        group = findProperty("INSPECTO_GROUP")?.toString() ?: "io.github.ugurbuga"
-        version = findProperty("INSPECTO_VERSION")?.toString() ?: "1.0.0-alpha22"
+        group = findProperty("INSPECTO_GROUP")?.toString() ?: ""
+        version = findProperty("INSPECTO_VERSION")?.toString() ?: ""
 
         plugins.withId("com.vanniktech.maven.publish") {
             configure<com.vanniktech.maven.publish.MavenPublishBaseExtension> {
