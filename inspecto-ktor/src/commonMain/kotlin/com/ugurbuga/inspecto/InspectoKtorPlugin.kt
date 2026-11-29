@@ -36,7 +36,7 @@ val InspectoKtorLogging = createClientPlugin("InspectoKtorLogging") {
                 requestQueryParams = queryParams,
                 responseHeaders = emptyMap(),
                 responseBody = e.message ?: e.toString(),
-                tag = InspectoTag.KTOR
+                tag = "Ktor"
             )
             throw e
         }
@@ -66,7 +66,7 @@ val InspectoKtorLogging = createClientPlugin("InspectoKtorLogging") {
             requestQueryParams = queryParams,
             responseHeaders = responseHeaders,
             responseBody = responseBody,
-            tag = InspectoTag.KTOR
+            tag = "Ktor"
         )
     }
 }

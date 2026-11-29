@@ -67,7 +67,28 @@ Inspired by Chucker, **Inspecto** enables real-time in-app inspection for HTTP a
 
 ### 1. Installation
 
-Add Inspecto dependencies to your multiplatform module (`commonMain` & `iosMain`):
+Since Inspecto is hosted on **GitHub Packages**, first add the GitHub Packages repository to your `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/ugurbuga/inspecto")
+            credentials {
+                username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+                password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+}
+```
+
+*(Note: Add `gpr.user` and `gpr.key` to your local `gradle.properties` or `local.properties` file using a GitHub Personal Access Token with `read:packages` scope).*
+
+Then add Inspecto dependencies to your multiplatform module (`commonMain` & `iosMain`):
 
 ```kotlin
 commonMain.dependencies {
@@ -236,6 +257,28 @@ Inspecto.addLog(
 - **JSON Beautifier**: Automatically pretty-prints and indents JSON request and response bodies.
 - **cURL Export**: One-tap copy cURL command for any captured network transaction.
 - **Theme-Aware Status Bar**: Dynamically synchronizes Android system status bar icon contrast with theme appearance.
+
+---
+
+## 🛡️ No-Op Variants (Production Release Configuration)
+
+To ensure zero performance overhead, zero UI rendering, and zero memory footprint in your production/release builds, Inspecto provides official **No-Op** artifacts for all modules.
+
+Configure your dependencies in Gradle using build variants:
+
+```kotlin
+// Debug build (Full inspector enabled)
+debugImplementation("io.github.ugurbuga:inspecto-core:1.0.0-alpha21")
+debugImplementation("io.github.ugurbuga:inspecto-ktor:1.0.0-alpha21")
+debugImplementation("io.github.ugurbuga:inspecto-okhttp:1.0.0-alpha21")
+debugImplementation("io.github.ugurbuga:inspecto-apollo:1.0.0-alpha21")
+
+// Release build (Zero-overhead No-Op stubs)
+releaseImplementation("io.github.ugurbuga:inspecto-core-no-op:1.0.0-alpha21")
+releaseImplementation("io.github.ugurbuga:inspecto-ktor-no-op:1.0.0-alpha21")
+releaseImplementation("io.github.ugurbuga:inspecto-okhttp-no-op:1.0.0-alpha21")
+releaseImplementation("io.github.ugurbuga:inspecto-apollo-no-op:1.0.0-alpha21")
+```
 
 ---
 

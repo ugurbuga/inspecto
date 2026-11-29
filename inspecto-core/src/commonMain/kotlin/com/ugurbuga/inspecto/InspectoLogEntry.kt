@@ -16,7 +16,7 @@ data class InspectoLogEntry(
     val responseHeaders: Map<String, String> = emptyMap(),
     val responseBody: String? = null,
     val responseSizeByte: Long = 0L,
-    val tag: String = InspectoTag.DEFAULT
+    val tag: String = "HTTP"
 ) {
     val isSuccess: Boolean
         get() = statusCode in 200..299

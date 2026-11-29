@@ -1,6 +1,6 @@
 package com.ugurbuga.inspecto
 
-object InspectoMethod {
+internal object InspectoMethod {
     const val GET = "GET"
     const val POST = "POST"
     const val PUT = "PUT"

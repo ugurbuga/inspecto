@@ -2,22 +2,8 @@ package com.ugurbuga.inspecto
 
 /**
  * Helper object for logging GraphQL queries, mutations, and subscriptions in Inspecto.
- *
- * Works with Apollo Kotlin, Ktor GraphQL, and any custom GraphQL client.
- *
- * Usage:
- * ```kotlin
- * InspectoGraphQL.logOperation(
- *     operationName = "GetUserProfile",
- *     operationType = "QUERY",
- *     endpointUrl = "https://api.example.com/graphql",
- *     queryVariables = "{\"userId\": 42}",
- *     responseDataBody = "{\"data\": {\"user\": {\"name\": \"John Doe\"}}}",
- *     durationMs = 120L
- * )
- * ```
  */
-object InspectoGraphQL {
+internal object InspectoGraphQL {
 
     /**
      * Logs a GraphQL operation (query, mutation, subscription) in Inspecto.
@@ -65,7 +51,7 @@ object InspectoGraphQL {
             requestBody = formattedRequestBody,
             responseHeaders = mapOf("Content-Type" to "application/json"),
             responseBody = formattedResponseBody,
-            tag = InspectoTag.GRAPHQL
+            tag = "GraphQL"
         )
     }
 }

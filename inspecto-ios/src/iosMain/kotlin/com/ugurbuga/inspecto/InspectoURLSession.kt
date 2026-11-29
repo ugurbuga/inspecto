@@ -52,7 +52,7 @@ fun NSURLSession.dataTaskWithRequestAndLog(
             requestBody = reqBodyString,
             responseHeaders = resHeaders,
             responseBody = resBodyString,
-            tag = InspectoTag.NSURLSESSION
+            tag = "iOS NSURLSession"
         )
 
         onComplete(data, response, error)
@@ -130,7 +130,7 @@ class InspectoURLSessionDataDelegate(
             requestBody = reqBodyString,
             responseHeaders = resHeaders,
             responseBody = resBodyString,
-            tag = InspectoTag.NSURLSESSION
+            tag = "iOS NSURLSession"
         )
 
         delegate?.URLSession(session, task, didCompleteWithError)

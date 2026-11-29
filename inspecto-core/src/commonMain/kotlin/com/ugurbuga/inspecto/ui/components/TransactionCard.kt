@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
 import com.ugurbuga.inspecto.InspectoLogEntry
 import com.ugurbuga.inspecto.InspectoMethod
-import com.ugurbuga.inspecto.InspectoTag
 import com.ugurbuga.inspecto.ui.theme.InspectoColors
 import com.ugurbuga.inspecto.ui.theme.InspectoLightColorScheme
 import kotlinx.datetime.TimeZone
@@ -178,14 +177,14 @@ internal fun TransactionCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1
                     )
-                    if (entry.tag.isNotBlank() && entry.tag != InspectoTag.DEFAULT) {
+                    if (entry.tag.isNotBlank() && entry.tag != "HTTP") {
                         Text(text = "•", style = metadataStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         val tagColor = when {
-                            entry.tag.contains(InspectoTag.KTOR, ignoreCase = true) -> InspectoColors.TagKtor
-                            entry.tag.contains(InspectoTag.OKHTTP, ignoreCase = true) -> InspectoColors.TagOkHttp
-                            entry.tag.contains(InspectoTag.GRAPHQL, ignoreCase = true) -> InspectoColors.TagGraphQL
+                            entry.tag.contains("Ktor", ignoreCase = true) -> InspectoColors.TagKtor
+                            entry.tag.contains("OkHttp", ignoreCase = true) -> InspectoColors.TagOkHttp
+                            entry.tag.contains("GraphQL", ignoreCase = true) -> InspectoColors.TagGraphQL
                             entry.tag.contains("NSURLSession", ignoreCase = true) -> InspectoColors.TagNSURLSession
-                            entry.tag.equals(InspectoTag.MANUAL, ignoreCase = true) -> InspectoColors.TagManual
+                            entry.tag.equals("Manual", ignoreCase = true) -> InspectoColors.TagManual
                             else -> InspectoColors.TagNSURLSession
                         }
                         Text(
@@ -226,7 +225,7 @@ internal fun TransactionCardGet200Preview() {
                     durationMs = 120L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 1042L,
-                    tag = InspectoTag.KTOR
+                    tag = "Ktor"
                 ),
                 onClick = {}
             )
@@ -248,7 +247,7 @@ internal fun TransactionCardPost201Preview() {
                     durationMs = 240L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 512L,
-                    tag = InspectoTag.OKHTTP
+                    tag = "OkHttp"
                 ),
                 onClick = {}
             )
@@ -270,7 +269,7 @@ internal fun TransactionCardPut304Preview() {
                     durationMs = 85L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 0L,
-                    tag = InspectoTag.GRAPHQL
+                    tag = "GraphQL"
                 ),
                 onClick = {}
             )
@@ -292,7 +291,7 @@ internal fun TransactionCardDelete400Preview() {
                     durationMs = 95L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 128L,
-                    tag = InspectoTag.MANUAL
+                    tag = "Manual"
                 ),
                 onClick = {}
             )
@@ -314,7 +313,7 @@ internal fun TransactionCardPatch500Preview() {
                     durationMs = 450L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 256L,
-                    tag = InspectoTag.KTOR
+                    tag = "Ktor"
                 ),
                 onClick = {}
             )
@@ -336,7 +335,7 @@ internal fun TransactionCardOptions401Preview() {
                     durationMs = 50L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 64L,
-                    tag = InspectoTag.OKHTTP
+                    tag = "OkHttp"
                 ),
                 onClick = {}
             )
@@ -358,7 +357,7 @@ internal fun TransactionCardHead404Preview() {
                     durationMs = 30L,
                     timestampMs = 1710000000000L,
                     responseSizeByte = 0L,
-                    tag = InspectoTag.MANUAL
+                    tag = "Manual"
                 ),
                 onClick = {}
             )

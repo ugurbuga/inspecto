@@ -1,0 +1,27 @@
+plugins {
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidMultiplatformLibrary)
+    alias(libs.plugins.mavenPublish)
+}
+
+kotlin {
+    jvm()
+
+    androidLibrary {
+        namespace = "com.ugurbuga.inspecto.okhttp.noop"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            api(project(":inspecto-core-no-op"))
+        }
+        androidMain.dependencies {
+            api(libs.okhttp)
+        }
+        jvmMain.dependencies {
+            api(libs.okhttp)
+        }
+    }
+}

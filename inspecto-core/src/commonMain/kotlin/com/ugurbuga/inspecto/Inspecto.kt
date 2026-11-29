@@ -24,12 +24,12 @@ object Inspecto {
         loadPersistedLogs()
     }
 
-    fun launch(context: Any? = null) {
+    fun launch() {
         setOpen(true)
         triggerLaunchCallback()
     }
 
-    fun dismiss() {
+    internal fun dismiss() {
         _isInspectoOpen.value = false
     }
 
@@ -69,7 +69,7 @@ object Inspecto {
         requestBody: String? = null,
         responseHeaders: Map<String, String> = emptyMap(),
         responseBody: String? = null,
-        tag: String = InspectoTag.DEFAULT
+        tag: String = "HTTP"
     ) {
         val entry = InspectoLogEntry(
             id = generateUniqueId(),
