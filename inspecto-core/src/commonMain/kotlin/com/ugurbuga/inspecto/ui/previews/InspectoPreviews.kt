@@ -9,9 +9,16 @@ import com.ugurbuga.inspecto.ui.bottomsheets.SortBottomSheetPreview
 import com.ugurbuga.inspecto.ui.components.HeaderStatsTablePreview
 import com.ugurbuga.inspecto.ui.components.TransactionCardGet200Preview
 import com.ugurbuga.inspecto.ui.detail.DetailRowPreview
-import com.ugurbuga.inspecto.ui.detail.HeadersAndBodyTabContentPreview
-import com.ugurbuga.inspecto.ui.detail.InspectoDetailDarkPreview
-import com.ugurbuga.inspecto.ui.detail.InspectoDetailLightPreview
+import com.ugurbuga.inspecto.ui.detail.HeadersAndBodyShortDarkPreview
+import com.ugurbuga.inspecto.ui.detail.HeadersAndBodyShortLightPreview
+import com.ugurbuga.inspecto.ui.detail.HeadersAndBodyLongDarkPreview
+import com.ugurbuga.inspecto.ui.detail.HeadersAndBodyLongLightPreview
+import com.ugurbuga.inspecto.ui.detail.InspectoDetailOverviewDarkPreview
+import com.ugurbuga.inspecto.ui.detail.InspectoDetailOverviewLightPreview
+import com.ugurbuga.inspecto.ui.detail.InspectoDetailRequestDarkPreview
+import com.ugurbuga.inspecto.ui.detail.InspectoDetailRequestLightPreview
+import com.ugurbuga.inspecto.ui.detail.InspectoDetailResponseDarkPreview
+import com.ugurbuga.inspecto.ui.detail.InspectoDetailResponseLightPreview
 import com.ugurbuga.inspecto.ui.detail.OverviewTabContentPreview
 
 @Preview(name = "Inspecto List - Light")
@@ -26,16 +33,64 @@ internal fun InspectoPreviews_InspectoListDarkPreview() {
     InspectoListDarkPreview()
 }
 
-@Preview(name = "Inspecto Detail - Light")
+@Preview(name = "Overview Tab - Light")
 @Composable
-internal fun InspectoPreviews_InspectoDetailLightPreview() {
-    InspectoDetailLightPreview()
+internal fun InspectoPreviews_InspectoDetailOverviewLightPreview() {
+    InspectoDetailOverviewLightPreview()
 }
 
-@Preview(name = "Inspecto Detail - Dark")
+@Preview(name = "Overview Tab - Dark")
 @Composable
-internal fun InspectoPreviews_InspectoDetailDarkPreview() {
-    InspectoDetailDarkPreview()
+internal fun InspectoPreviews_InspectoDetailOverviewDarkPreview() {
+    InspectoDetailOverviewDarkPreview()
+}
+
+@Preview(name = "Request Tab - Light")
+@Composable
+internal fun InspectoPreviews_InspectoDetailRequestLightPreview() {
+    InspectoDetailRequestLightPreview()
+}
+
+@Preview(name = "Request Tab - Dark")
+@Composable
+internal fun InspectoPreviews_InspectoDetailRequestDarkPreview() {
+    InspectoDetailRequestDarkPreview()
+}
+
+@Preview(name = "Response Tab - Light")
+@Composable
+internal fun InspectoPreviews_InspectoDetailResponseLightPreview() {
+    InspectoDetailResponseLightPreview()
+}
+
+@Preview(name = "Response Tab - Dark")
+@Composable
+internal fun InspectoPreviews_InspectoDetailResponseDarkPreview() {
+    InspectoDetailResponseDarkPreview()
+}
+
+@Preview(name = "Headers And Body - Short JSON (Light)")
+@Composable
+internal fun InspectoPreviews_HeadersAndBodyShortLightPreview() {
+    HeadersAndBodyShortLightPreview()
+}
+
+@Preview(name = "Headers And Body - Short JSON (Dark)")
+@Composable
+internal fun InspectoPreviews_HeadersAndBodyShortDarkPreview() {
+    HeadersAndBodyShortDarkPreview()
+}
+
+@Preview(name = "Headers And Body - Long JSON (Light)")
+@Composable
+internal fun InspectoPreviews_HeadersAndBodyLongLightPreview() {
+    HeadersAndBodyLongLightPreview()
+}
+
+@Preview(name = "Headers And Body - Long JSON (Dark)")
+@Composable
+internal fun InspectoPreviews_HeadersAndBodyLongDarkPreview() {
+    HeadersAndBodyLongDarkPreview()
 }
 
 @Preview(name = "Transaction Card - Light")
@@ -72,10 +127,4 @@ internal fun InspectoPreviews_DetailRowPreview() {
 @Composable
 internal fun InspectoPreviews_OverviewTabContentPreview() {
     OverviewTabContentPreview()
-}
-
-@Preview(name = "Headers And Body Tab Content - Light")
-@Composable
-internal fun InspectoPreviews_HeadersAndBodyTabContentPreview() {
-    HeadersAndBodyTabContentPreview()
 }

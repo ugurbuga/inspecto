@@ -16,6 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.ugurbuga.inspecto.InspectoLogEntry
 import com.ugurbuga.inspecto.generated.resources.Res
 import com.ugurbuga.inspecto.generated.resources.avg_duration
+import com.ugurbuga.inspecto.generated.resources.copy_all
 import com.ugurbuga.inspecto.generated.resources.copy_button_description
 import com.ugurbuga.inspecto.generated.resources.copy_curl
 import com.ugurbuga.inspecto.generated.resources.detail_host
@@ -38,6 +39,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun OverviewTabContent(
     entry: InspectoLogEntry,
     onCopyCurl: () -> Unit,
+    onCopyAll: () -> Unit,
     onCopyUrl: () -> Unit,
     onCopyOverviewDetails: () -> Unit,
     onToast: (String) -> Unit = {}
@@ -158,23 +160,50 @@ internal fun OverviewTabContent(
                 }
             }
 
-            // cURL Button placed below Overview Details section as a Half-Width button
-            Button(
-                onClick = onCopyCurl,
-                shape = RoundedCornerShape(4.dp),
-                modifier = Modifier.fillMaxWidth(0.5f)
+            // Action Buttons Row: Copy cURL & Copy All
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_content_copy),
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    stringResource(Res.string.copy_curl),
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.labelMedium
-                )
+                Button(
+                    onClick = onCopyCurl,
+                    shape = RoundedCornerShape(4.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_content_copy),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        stringResource(Res.string.copy_curl),
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
+
+                Button(
+                    onClick = onCopyAll,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondary,
+                        contentColor = MaterialTheme.colorScheme.onSecondary
+                    ),
+                    shape = RoundedCornerShape(4.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_content_copy),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        stringResource(Res.string.copy_all),
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                }
             }
         }
     }
@@ -197,6 +226,7 @@ internal fun OverviewTabContentPreview() {
             OverviewTabContent(
                 entry = sampleEntry,
                 onCopyCurl = {},
+                onCopyAll = {},
                 onCopyUrl = {},
                 onCopyOverviewDetails = {},
                 onToast = {}

@@ -66,6 +66,7 @@
     <string name="detail_tag">Tag</string>
     <string name="detail_timestamp">Timestamp</string>
     <string name="copy_curl">Copy cURL</string>
+    <string name="copy_all">Copy All</string>
     <string name="copy_url">Copy URL</string>
     <string name="formatting_payload">Formatting payload...</string>
     <string name="empty_body">(Empty Body)</string>

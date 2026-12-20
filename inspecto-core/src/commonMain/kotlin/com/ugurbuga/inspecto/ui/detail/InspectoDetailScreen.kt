@@ -37,6 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 internal fun InspectoDetailScreen(
     entry: InspectoLogEntry,
     onBackClick: () -> Unit,
+    initialPage: Int = 0,
     isDarkTheme: Boolean = true,
     modifier: Modifier = Modifier
 ) {
@@ -45,7 +46,7 @@ internal fun InspectoDetailScreen(
     }
 
     val coroutineScope = rememberCoroutineScope()
-    val pagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
+    val pagerState = rememberPagerState(initialPage = initialPage, pageCount = { 3 })
 
     val clipboardManager = LocalClipboardManager.current
     var copiedMessage by remember { mutableStateOf<String?>(null) }
@@ -169,6 +170,11 @@ internal fun InspectoDetailScreen(
                             clipboardManager.setText(AnnotatedString(entry.toCurlCommand()))
                             copiedMessage = "cURL command copied!"
                         },
+                        onCopyAll = {
+                            val fullText = entry.toFormattedLogText()
+                            clipboardManager.setText(AnnotatedString(fullText))
+                            copiedMessage = "All details copied to clipboard!"
+                        },
                         onCopyUrl = {
                             clipboardManager.setText(AnnotatedString(entry.url))
                             copiedMessage = "Request URL copied!"
@@ -260,54 +266,99 @@ internal fun InspectoDetailScreen(
     }
 }
 
-@Preview(name = "Inspecto Detail - Light")
+private val samplePreviewEntry = InspectoLogEntry(
+    id = "1",
+    url = "https://api.example.com/v1/users",
+    method = "POST",
+    statusCode = 201,
+    durationMs = 185L,
+    requestHeaders = mapOf("Authorization" to "Bearer token123", "Content-Type" to "application/json"),
+    requestQueryParams = mapOf("page" to "1", "limit" to "10"),
+    requestBody = "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"role\": \"admin\"\n}",
+    responseHeaders = mapOf("Content-Type" to "application/json", "Cache-Control" to "no-cache"),
+    responseBody = "{\n  \"id\": 42,\n  \"status\": \"created\",\n  \"message\": \"User created successfully\"\n}",
+    responseSizeByte = 256L,
+    tag = "Ktor"
+)
+
+@Preview(name = "Overview Tab - Light")
 @Composable
-internal fun InspectoDetailLightPreview() {
-    val sampleEntry = InspectoLogEntry(
-        id = "1",
-        url = "https://api.example.com/v1/users",
-        method = "GET",
-        statusCode = 200,
-        durationMs = 120L,
-        requestHeaders = mapOf("Authorization" to "Bearer token123", "Accept" to "application/json"),
-        requestQueryParams = mapOf("page" to "1", "limit" to "10"),
-        requestBody = null,
-        responseHeaders = mapOf("Content-Type" to "application/json", "Cache-Control" to "no-cache"),
-        responseBody = "[\n  {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\"\n  }\n]",
-        responseSizeByte = 1042L,
-        tag = "Ktor"
-    )
+internal fun InspectoDetailOverviewLightPreview() {
     MaterialTheme(colorScheme = InspectoLightColorScheme) {
         InspectoDetailScreen(
-            entry = sampleEntry,
+            entry = samplePreviewEntry,
             onBackClick = {},
+            initialPage = 0,
             isDarkTheme = false,
             modifier = Modifier.fillMaxSize()
         )
     }
 }
 
-@Preview(name = "Inspecto Detail - Dark")
+@Preview(name = "Overview Tab - Dark")
 @Composable
-internal fun InspectoDetailDarkPreview() {
-    val sampleEntry = InspectoLogEntry(
-        id = "1",
-        url = "https://api.example.com/v1/users",
-        method = "GET",
-        statusCode = 200,
-        durationMs = 120L,
-        requestHeaders = mapOf("Authorization" to "Bearer token123", "Accept" to "application/json"),
-        requestQueryParams = mapOf("page" to "1", "limit" to "10"),
-        requestBody = null,
-        responseHeaders = mapOf("Content-Type" to "application/json", "Cache-Control" to "no-cache"),
-        responseBody = "[\n  {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\"\n  }\n]",
-        responseSizeByte = 1042L,
-        tag = "Ktor"
-    )
+internal fun InspectoDetailOverviewDarkPreview() {
     MaterialTheme(colorScheme = InspectoDarkColorScheme) {
         InspectoDetailScreen(
-            entry = sampleEntry,
+            entry = samplePreviewEntry,
             onBackClick = {},
+            initialPage = 0,
+            isDarkTheme = true,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Preview(name = "Request Tab - Light")
+@Composable
+internal fun InspectoDetailRequestLightPreview() {
+    MaterialTheme(colorScheme = InspectoLightColorScheme) {
+        InspectoDetailScreen(
+            entry = samplePreviewEntry,
+            onBackClick = {},
+            initialPage = 1,
+            isDarkTheme = false,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Preview(name = "Request Tab - Dark")
+@Composable
+internal fun InspectoDetailRequestDarkPreview() {
+    MaterialTheme(colorScheme = InspectoDarkColorScheme) {
+        InspectoDetailScreen(
+            entry = samplePreviewEntry,
+            onBackClick = {},
+            initialPage = 1,
+            isDarkTheme = true,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Preview(name = "Response Tab - Light")
+@Composable
+internal fun InspectoDetailResponseLightPreview() {
+    MaterialTheme(colorScheme = InspectoLightColorScheme) {
+        InspectoDetailScreen(
+            entry = samplePreviewEntry,
+            onBackClick = {},
+            initialPage = 2,
+            isDarkTheme = false,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+}
+
+@Preview(name = "Response Tab - Dark")
+@Composable
+internal fun InspectoDetailResponseDarkPreview() {
+    MaterialTheme(colorScheme = InspectoDarkColorScheme) {
+        InspectoDetailScreen(
+            entry = samplePreviewEntry,
+            onBackClick = {},
+            initialPage = 2,
             isDarkTheme = true,
             modifier = Modifier.fillMaxSize()
         )

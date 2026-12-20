@@ -2,6 +2,7 @@ package com.ugurbuga.inspecto.ui.detail
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,17 +10,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -36,14 +34,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.tooling.preview.Preview
 import com.ugurbuga.inspecto.Inspecto
 import com.ugurbuga.inspecto.InspectoJsonSyntaxHighlighter
 import com.ugurbuga.inspecto.generated.resources.Res
@@ -51,7 +48,6 @@ import com.ugurbuga.inspecto.generated.resources.close_search_description
 import com.ugurbuga.inspecto.generated.resources.copy_button_description
 import com.ugurbuga.inspecto.generated.resources.decrease_font_description
 import com.ugurbuga.inspecto.generated.resources.empty_body
-import com.ugurbuga.inspecto.generated.resources.expand_description
 import com.ugurbuga.inspecto.generated.resources.formatting_payload
 import com.ugurbuga.inspecto.generated.resources.ic_add
 import com.ugurbuga.inspecto.generated.resources.ic_close
@@ -66,12 +62,13 @@ import com.ugurbuga.inspecto.generated.resources.increase_font_description
 import com.ugurbuga.inspecto.generated.resources.next_match_description
 import com.ugurbuga.inspecto.generated.resources.previous_match_description
 import com.ugurbuga.inspecto.generated.resources.search_button_description
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import com.ugurbuga.inspecto.ui.components.noRippleClickable
+import com.ugurbuga.inspecto.ui.theme.InspectoDarkColorScheme
 import com.ugurbuga.inspecto.ui.theme.InspectoLightColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun HeadersAndBodyTabContent(
@@ -79,26 +76,23 @@ internal fun HeadersAndBodyTabContent(
     queryParams: Map<String, String>,
     headers: Map<String, String>,
     rawBody: String,
-    isDarkTheme: Boolean,
+    isDarkTheme: Boolean = true,
     onCopyHeaders: () -> Unit,
     onCopyQueryParams: () -> Unit,
     onCopyBody: () -> Unit,
-    onToast: (String) -> Unit
+    onToast: (String) -> Unit = {}
 ) {
-    var isHeadersExpanded by remember { mutableStateOf(false) }
     var isQueryParamsExpanded by remember { mutableStateOf(false) }
+    var isHeadersExpanded by remember { mutableStateOf(false) }
+
+    var isProcessing by remember { mutableStateOf(false) }
     var formattedLines by remember { mutableStateOf<List<String>>(emptyList()) }
-    var isProcessing by remember { mutableStateOf(true) }
 
-    // Font size zoom state (Request 1)
-    var bodyFontSize by remember { mutableStateOf(13.sp) }
-
-    // In-page search state (Request 2)
     var isSearchOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var currentMatchIndex by remember { mutableStateOf(0) }
 
-    // Horizontal scroll / Word wrap state (Request 3)
+    var bodyFontSize by remember { mutableStateOf(12.sp) }
     var isHorizontalScrollEnabled by remember { mutableStateOf(false) }
 
     LaunchedEffect(rawBody) {
@@ -148,7 +142,6 @@ internal fun HeadersAndBodyTabContent(
                 focusManager.clearFocus()
                 keyboardController?.hide()
             }
-            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -278,7 +271,13 @@ internal fun HeadersAndBodyTabContent(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Body Section - Takes up to remaining available space on screen dynamically
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f, fill = false),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -345,7 +344,7 @@ internal fun HeadersAndBodyTabContent(
                         )
                     }
 
-                    // Horizontal scroll / Word wrap toggle button (2nd from right)
+                    // Horizontal scroll / Word wrap toggle button
                     IconButton(
                         onClick = { isHorizontalScrollEnabled = !isHorizontalScrollEnabled },
                         modifier = Modifier.size(28.dp)
@@ -477,7 +476,9 @@ internal fun HeadersAndBodyTabContent(
                     1.dp,
                     MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
                 ),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f, fill = false)
             ) {
                 val horizontalScrollState = rememberScrollState()
                 Box(
@@ -525,8 +526,7 @@ internal fun HeadersAndBodyTabContent(
                             SelectionContainer {
                                 LazyColumn(
                                     state = bodyListState,
-                                    modifier = Modifier
-                                        .heightIn(max = 500.dp)
+                                    modifier = Modifier.fillMaxWidth()
                                 ) {
                                     items(
                                         count = formattedLines.size,
@@ -584,17 +584,80 @@ internal fun HeadersAndBodyTabContent(
     }
 }
 
-@Preview(name = "Headers And Body Tab Content - Light")
+private val shortSampleJson = "[\n  {\n    \"id\": 1,\n    \"name\": \"John Doe\"\n  }\n]"
+private val longSampleJson = "[\n  {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"role\": \"admin\",\n    \"active\": true,\n    \"score\": 98.5,\n    \"tags\": [\"user\", \"vip\"],\n    \"metadata\": {\n      \"loginCount\": 42,\n      \"lastLogin\": \"2026-03-30T12:00:00Z\",\n      \"device\": \"Android\",\n      \"version\": \"1.0.0\",\n      \"ip\": \"192.168.1.1\",\n      \"country\": \"TR\",\n      \"city\": \"Istanbul\",\n      \"browser\": \"Chrome\",\n      \"verified\": true,\n      \"premium\": true\n    }\n  }\n]"
+
+@Preview(name = "Headers And Body - Short JSON (Light)")
 @Composable
-internal fun HeadersAndBodyTabContentPreview() {
+internal fun HeadersAndBodyShortLightPreview() {
     MaterialTheme(colorScheme = InspectoLightColorScheme) {
         Surface(modifier = Modifier.padding(16.dp)) {
             HeadersAndBodyTabContent(
                 sectionTitle = "Response",
                 queryParams = emptyMap(),
                 headers = mapOf("Content-Type" to "application/json"),
-                rawBody = "[\n  {\n    \"id\": 1,\n    \"name\": \"John Doe\"\n  }\n]",
+                rawBody = shortSampleJson,
                 isDarkTheme = false,
+                onCopyHeaders = {},
+                onCopyQueryParams = {},
+                onCopyBody = {},
+                onToast = {}
+            )
+        }
+    }
+}
+
+@Preview(name = "Headers And Body - Short JSON (Dark)")
+@Composable
+internal fun HeadersAndBodyShortDarkPreview() {
+    MaterialTheme(colorScheme = InspectoDarkColorScheme) {
+        Surface(modifier = Modifier.padding(16.dp)) {
+            HeadersAndBodyTabContent(
+                sectionTitle = "Response",
+                queryParams = emptyMap(),
+                headers = mapOf("Content-Type" to "application/json"),
+                rawBody = shortSampleJson,
+                isDarkTheme = true,
+                onCopyHeaders = {},
+                onCopyQueryParams = {},
+                onCopyBody = {},
+                onToast = {}
+            )
+        }
+    }
+}
+
+@Preview(name = "Headers And Body - Long JSON (Light)")
+@Composable
+internal fun HeadersAndBodyLongLightPreview() {
+    MaterialTheme(colorScheme = InspectoLightColorScheme) {
+        Surface(modifier = Modifier.padding(16.dp)) {
+            HeadersAndBodyTabContent(
+                sectionTitle = "Response",
+                queryParams = emptyMap(),
+                headers = mapOf("Content-Type" to "application/json"),
+                rawBody = longSampleJson,
+                isDarkTheme = false,
+                onCopyHeaders = {},
+                onCopyQueryParams = {},
+                onCopyBody = {},
+                onToast = {}
+            )
+        }
+    }
+}
+
+@Preview(name = "Headers And Body - Long JSON (Dark)")
+@Composable
+internal fun HeadersAndBodyLongDarkPreview() {
+    MaterialTheme(colorScheme = InspectoDarkColorScheme) {
+        Surface(modifier = Modifier.padding(16.dp)) {
+            HeadersAndBodyTabContent(
+                sectionTitle = "Response",
+                queryParams = emptyMap(),
+                headers = mapOf("Content-Type" to "application/json"),
+                rawBody = longSampleJson,
+                isDarkTheme = true,
                 onCopyHeaders = {},
                 onCopyQueryParams = {},
                 onCopyBody = {},
